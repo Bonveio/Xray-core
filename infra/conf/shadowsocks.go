@@ -1,9 +1,7 @@
 package conf
 
 import (
-	"encoding/json"
 	"strings"
-
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/protocol"
 	"github.com/xtls/xray-core/common/serial"
@@ -185,14 +183,9 @@ type ShadowsocksClientConfig struct {
 	Email    string  `json:"email"`
 	Cipher   string  `json:"method"`
 	Password string  `json:"password"`
-
-	LegacyServers json.RawMessage `json:"servers"` // removed legacy nested format
 }
 
 func (v *ShadowsocksClientConfig) Build() (proto.Message, error) {
-	if v.LegacyServers != nil {
-		return nil, errors.PrintRemovedFeatureError(`Shadowsocks outbound "settings.servers"`, `flat "settings" ("address", "port", ... directly in "settings")`)
-	}
 	errors.PrintNonRemovalDeprecatedFeatureWarning("Shadowsocks (with no Forward Secrecy, etc.)", "VLESS Encryption")
 
 	if v.Port == 0 {
